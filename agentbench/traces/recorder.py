@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from agentbench.traces import save_trace
 from agentbench.types import (
@@ -16,6 +16,9 @@ from agentbench.types import (
     Turn,
     TurnResult,
 )
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 @dataclass

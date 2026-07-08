@@ -7,7 +7,6 @@ decisions in the trace. This enables meaningful v0/v1/v2 comparison.
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import TYPE_CHECKING
 
 from agentbench.config import EvalConfig
@@ -28,6 +27,8 @@ from agentbench.types import (
 )
 
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from agentbench.policies.escalation import EscalationPolicy
     from agentbench.types import TraceEvent, Turn
 
@@ -132,17 +133,16 @@ def replay_trace(
 
             # Autonomy (only count events with ground-truth labels)
             label = event.escalation_label
-            if label is not None:
-                if _resolve_enum(label, "autonomous_ok"):
-                    autonomy_eligible += 1
-                    if policy is not None:
-                        esc_decision = _apply_policy_decision(event, turn, policy)
-                        if _resolve_enum(esc_decision, "autonomous"):
-                            autonomy_completed += 1
-                    else:
-                        decision = event.escalation_decision
-                        if _resolve_enum(decision, "autonomous"):
-                            autonomy_completed += 1
+            if label is not None and _resolve_enum(label, "autonomous_ok"):
+                autonomy_eligible += 1
+                if policy is not None:
+                    esc_decision = _apply_policy_decision(event, turn, policy)
+                    if _resolve_enum(esc_decision, "autonomous"):
+                        autonomy_completed += 1
+                else:
+                    decision = event.escalation_decision
+                    if _resolve_enum(decision, "autonomous"):
+                        autonomy_completed += 1
 
     # Build scoring input
     metrics = ScoringInput(
