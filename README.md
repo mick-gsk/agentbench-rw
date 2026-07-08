@@ -4,7 +4,10 @@
 
 [![PyPI](https://img.shields.io/pypi/v/agentbench-rw.svg)](https://pypi.org/project/agentbench-rw/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
+<!-- Re-enable once GitHub Actions is unlocked (billing) — runs currently fail before starting, which renders a misleading red badge:
 [![CI](https://github.com/mick-gsk/agentbench-rw/actions/workflows/ci.yml/badge.svg)](https://github.com/mick-gsk/agentbench-rw/actions/workflows/ci.yml)
+-->
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-284%20passed-brightgreen.svg)]()
 [![Adapters](https://img.shields.io/badge/adapters-4-blueviolet.svg)]()
