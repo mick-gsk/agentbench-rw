@@ -1,7 +1,7 @@
 """CLI entry point for agentbench.
 
 Usage:
-    agentbench run   --adapter orchestrator --scenario s1_solo_bugfix [--mode live|replay]
+    agentbench run   --adapter orchestrator --scenario orchestrator_s1_solo_bugfix [--mode live|replay]
     agentbench compare --traces-dir results/baseline/ [--policies v0,v1,v2]
     agentbench report  --trace results/baseline/run.jsonl [--output report.md]
     agentbench optimize --traces-dir results/baseline/ [--output optimization.md]
@@ -30,7 +30,11 @@ def main(argv: list[str] | None = None) -> int:
     # ── run ──────────────────────────────────────────────────────────────
     p_run = sub.add_parser("run", help="Run a scenario (live or replay)")
     p_run.add_argument("--adapter", required=True, choices=["orchestrator", "langgraph", "autogen", "tau2bench"])
-    p_run.add_argument("--scenario", required=True, help="Scenario name (e.g. s1_solo_bugfix)")
+    p_run.add_argument(
+        "--scenario",
+        required=True,
+        help="Scenario name (e.g. orchestrator_s1_solo_bugfix); see 'agentbench list --scenarios'",
+    )
     p_run.add_argument("--mode", default="live", choices=["live", "replay"])
     p_run.add_argument("--trace-file", type=Path, help="Trace file (required for replay mode)")
     p_run.add_argument("--output-dir", type=Path, default=Path("results"), help="Directory for trace output")
@@ -50,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     # ── report ───────────────────────────────────────────────────────────
     p_rep = sub.add_parser("report", help="Generate report from a single trace")
     p_rep.add_argument("--trace", type=Path, required=True, help="Path to .jsonl trace file")
-    p_rep.add_argument("--output", type=Path, help="Output Markdown file (default: stdout)")
+    p_rep.add_argument("--output", type=Path, help="Output Markdown file or directory (default: stdout)")
     p_rep.add_argument("--radar", action="store_true", help="Include radar SVG")
 
     # ── optimize ─────────────────────────────────────────────────────────
@@ -116,6 +120,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         from agentbench.report.generator import generate_run_report
 
         report = generate_run_report(result)
+        args.output_dir.mkdir(parents=True, exist_ok=True)
         report_path = args.output_dir / f"{result.scenario_name}_report.md"
         report_path.write_text(report, encoding="utf-8")
         print(f"\nReport saved: {report_path}")
@@ -189,11 +194,14 @@ def _cmd_report(args: argparse.Namespace) -> int:
     trace = load_trace(args.trace)
     eval_result = replay_trace(trace)
 
+    prefix = trace.scenario_name or "eval"
+
     if args.radar and args.output:
+        output_dir = args.output if args.output.is_dir() else args.output.parent
         md_path, svg_path = generate_report_with_radar(
             eval_result,
-            output_dir=args.output.parent,
-            filename_prefix=trace.scenario_name or "eval",
+            output_dir=output_dir,
+            filename_prefix=prefix,
         )
         print(f"Report: {md_path}")
         print(f"Radar:  {svg_path}")
@@ -202,9 +210,10 @@ def _cmd_report(args: argparse.Namespace) -> int:
 
         report = generate_markdown_report(eval_result)
         if args.output:
-            args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(report, encoding="utf-8")
-            print(f"Report: {args.output}")
+            output = args.output / f"{prefix}_report.md" if args.output.is_dir() else args.output
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(report, encoding="utf-8")
+            print(f"Report: {output}")
         else:
             print(report)
 
