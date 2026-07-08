@@ -1,6 +1,6 @@
 # AgentBench-RW Leaderboard
 
-*Generated: 2026-07-08 17:52 UTC*
+*Generated: 2026-07-08 18:06 UTC*
 *Adapters: 4 | Scenarios: 12 | Dimensions: 7*
 
 ## 🏆 Rankings

@@ -36,7 +36,7 @@ def main() -> Path:
 
     # Build comparison document
     lines: list[str] = []
-    lines.append("# Policy Comparison — Vorher/Nachher")
+    lines.append("# Policy Comparison — Before/After")
     lines.append("")
     lines.append(f"**Generated:** {datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC')}")
     lines.append(f"**Traces evaluated:** {len(traces)} ({len(trace_files)} files)")
@@ -45,7 +45,7 @@ def main() -> Path:
     lines.append("")
 
     # Summary table
-    lines.append("## Vorher/Nachher-Tabelle")
+    lines.append("## Before/After Table")
     lines.append("")
     lines.append("| Metric | v0 (Null) | v1 (Rule-Based) | v2 (Tuned) | Δ v0→v2 |")
     lines.append("|--------|-----------|-----------------|------------|---------|")
