@@ -4,9 +4,9 @@
 
 [![PyPI](https://img.shields.io/pypi/v/agentbench-rw.svg)](https://pypi.org/project/agentbench-rw/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
-[![CI](https://github.com/sauremilk/agentbench-rw/actions/workflows/ci.yml/badge.svg)](https://github.com/sauremilk/agentbench-rw/actions/workflows/ci.yml)
+[![CI](https://github.com/mick-gsk/agentbench-rw/actions/workflows/ci.yml/badge.svg)](https://github.com/mick-gsk/agentbench-rw/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-299%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/tests-284%20passed-brightgreen.svg)]()
 [![Adapters](https://img.shields.io/badge/adapters-4-blueviolet.svg)]()
 [![Scenarios](https://img.shields.io/badge/scenarios-12-orange.svg)]()
 
@@ -205,7 +205,7 @@ pip install agentbench-rw
 # Or install from source (with dev deps)
 pip install -e ".[dev]"
 
-# Run tests (299 tests, incl. property-based)
+# Run tests (284 tests, incl. property-based)
 pytest tests/ -v
 
 # Generate leaderboard from baselines
@@ -297,7 +297,7 @@ agentbench-rw/
 │   │   ├── autogen/         # AutoGen multi-agent (3 scenarios)
 │   │   └── tau2bench/       # TAU2-Bench replay (3 scenarios)
 │   └── report/              # Markdown + SVG + leaderboard
-├── tests/                   # 299 tests, 13 files
+├── tests/                   # 284 tests, 14 files
 ├── results/baseline/        # Pre-generated traces for CI replay
 ├── scripts/                 # Baseline + comparison generators
 ├── docs/                    # Dimensions, trace format, taxonomy, leaderboard
