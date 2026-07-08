@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict
-from pathlib import Path
+from typing import TYPE_CHECKING
 
-from agentbench.types import AgentTrace, TraceEvent, Turn
+from agentbench.types import AgentTrace, ToolCall, TraceEvent, Turn
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 SCHEMA_VERSION = "1.0"
 
@@ -70,6 +73,9 @@ def jsonl_to_trace(jsonl_text: str) -> AgentTrace:
             continue
 
         events = [TraceEvent(**{k: v for k, v in e.items() if k != "_type"}) for e in turn_data.get("events", [])]
+        tool_calls = [
+            ToolCall(**{k: v for k, v in tc.items() if k != "_type"}) for tc in turn_data.get("tool_calls", [])
+        ]
 
         turn = Turn(
             turn_id=turn_data.get("turn_id", ""),
@@ -79,6 +85,7 @@ def jsonl_to_trace(jsonl_text: str) -> AgentTrace:
             duration_ms=turn_data.get("duration_ms", 0.0),
             tokens_input=turn_data.get("tokens_input", 0),
             tokens_output=turn_data.get("tokens_output", 0),
+            tool_calls=tool_calls,
             events=events,
             reasoning=turn_data.get("reasoning", ""),
         )

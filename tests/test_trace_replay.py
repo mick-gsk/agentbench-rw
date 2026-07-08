@@ -8,7 +8,7 @@ from pathlib import Path
 from agentbench.traces import jsonl_to_trace, load_trace, save_trace, trace_to_jsonl
 from agentbench.traces.recorder import TraceRecorder
 from agentbench.traces.replayer import replay_trace
-from agentbench.types import AgentTrace, RunMode, TraceEvent, Turn
+from agentbench.types import AgentTrace, RunMode, ToolCall, TraceEvent, Turn
 
 
 class TestTraceSerializer:
@@ -44,6 +44,29 @@ class TestTraceSerializer:
         restored = jsonl_to_trace(trace_to_jsonl(trace))
         assert len(restored.turns[0].events) == 1
         assert restored.turns[0].events[0].event_type == "file_edit"
+
+    def test_tool_calls_roundtrip(self):
+        trace = AgentTrace(adapter_name="test", scenario_name="s1")
+        turn = Turn(turn_number=1, start_time="t0", end_time="t1", duration_ms=50.0)
+        turn.tool_calls.append(
+            ToolCall(
+                tool_name="run_quality_check",
+                arguments={"target": "app"},
+                result="ok",
+                duration_ms=3.0,
+                tokens_used=12,
+            )
+        )
+        trace.turns.append(turn)
+
+        restored = jsonl_to_trace(trace_to_jsonl(trace))
+
+        assert len(restored.turns[0].tool_calls) == 1
+        tc = restored.turns[0].tool_calls[0]
+        assert tc.tool_name == "run_quality_check"
+        assert tc.arguments == {"target": "app"}
+        assert tc.result == "ok"
+        assert tc.tokens_used == 12
 
     def test_save_load_file(self):
         trace = AgentTrace(adapter_name="file-test", scenario_name="s2")
