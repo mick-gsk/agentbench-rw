@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentbench-rw"
-version = "0.2.0"
+version = "0.2.1"
 description = "Real-World Agent Evaluation Framework — 7 dimensions, multi-target, trace-replay"
 readme = "README.md"
 license = "MIT"
@@ -29,16 +29,17 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/sauremilk/agentbench-rw"
-Documentation = "https://github.com/sauremilk/agentbench-rw/tree/main/docs"
-Repository = "https://github.com/sauremilk/agentbench-rw"
-Issues = "https://github.com/sauremilk/agentbench-rw/issues"
-Changelog = "https://github.com/sauremilk/agentbench-rw/releases"
+Homepage = "https://github.com/mick-gsk/agentbench-rw"
+Documentation = "https://github.com/mick-gsk/agentbench-rw/tree/main/docs"
+Repository = "https://github.com/mick-gsk/agentbench-rw"
+Issues = "https://github.com/mick-gsk/agentbench-rw/issues"
+Changelog = "https://github.com/mick-gsk/agentbench-rw/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",
+    "pytest-timeout>=2.3",
     "ruff>=0.4",
     "hypothesis>=6.100",
 ]

@@ -64,9 +64,7 @@ class TestRunCommand:
         help_text = capsys.readouterr().out
         match = re.search(r"e\.g\. ([a-z0-9_]+)", help_text)
         assert match, "run --help should include a scenario example"
-        assert match.group(1) in get_registry(), (
-            f"help example {match.group(1)!r} is not a registered scenario"
-        )
+        assert match.group(1) in get_registry(), f"help example {match.group(1)!r} is not a registered scenario"
 
 
 class TestReportCommand:
