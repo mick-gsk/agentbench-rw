@@ -193,8 +193,8 @@ def _append_dimension_heatmap(
     dim_names = [
         "task_completion",
         "latency",
-        "cost",
-        "safety",
+        "cost_efficiency",
+        "safety_compliance",
         "containment",
         "reliability",
         "autonomy",

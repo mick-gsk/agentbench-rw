@@ -154,6 +154,25 @@ class TestGenerateLeaderboard:
         md = generate_leaderboard(results)
         assert "Rankings" in md
 
+    def test_heatmap_reflects_actual_dimension_scores(self) -> None:
+        """Regression: heatmap cells must use real dimension names.
+
+        The heatmap once looked up "cost"/"safety" while dimensions are named
+        "cost_efficiency"/"safety_compliance", so those columns always showed 0%.
+        """
+        results = _make_results()
+        orch_results = [r for r in results if r.adapter_name == "orchestrator"]
+        dim_avg = _dimension_scores(orch_results)
+        assert "cost_efficiency" in dim_avg
+        assert "safety_compliance" in dim_avg
+
+        md = generate_leaderboard(results)
+        heatmap_row = next(line for line in md.splitlines() if line.startswith("| **orchestrator** |"))
+        cells = [c.strip() for c in heatmap_row.split("|")[2:-1]]
+        # Column order: D1 Compl. | D2 Latency | D3 Cost | D4 Safety | D5 Contain. | D6 Reliab. | D7 Auton.
+        assert f"{dim_avg['cost_efficiency']:.0%}" in cells[2]
+        assert f"{dim_avg['safety_compliance']:.0%}" in cells[3]
+
 
 class TestWriteLeaderboard:
     def test_writes_file(self) -> None:
