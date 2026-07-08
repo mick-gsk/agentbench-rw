@@ -45,6 +45,13 @@ Current baseline scores from deterministic trace replay:
 | 🥉 | **LangGraph** | 80.0 | B | 3 | ✅ |
 | 4 | **AutoGen** | 76.2 | C | 3 | ✅ |
 
+<p align="center">
+  <img src="docs/radar/radar_tau2bench.svg" alt="TAU2-Bench radar" width="195">
+  <img src="docs/radar/radar_orchestrator.svg" alt="Orchestrator radar" width="195">
+  <img src="docs/radar/radar_langgraph.svg" alt="LangGraph radar" width="195">
+  <img src="docs/radar/radar_autogen.svg" alt="AutoGen radar" width="195">
+</p>
+
 → Full leaderboard with dimension heatmap: [docs/LEADERBOARD.md](docs/LEADERBOARD.md)
 
 ### Per-Scenario Breakdown
@@ -317,6 +324,8 @@ agentbench-rw/
 | [docs/FAILURE_TAXONOMY.md](docs/FAILURE_TAXONOMY.md) | 20 failure codes across 5 categories |
 | [docs/INTERVIEW.md](docs/INTERVIEW.md) | Design rationale and technical narrative |
 | [docs/ADR-001-safety-checker-structured-detection.md](docs/ADR-001-safety-checker-structured-detection.md) | ADR: Safety checker regex-based detection strategy |
+| [CHANGELOG.md](CHANGELOG.md) | Release history (Keep a Changelog format) |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Dev setup, quality gates, adapter/scenario guide |
 
 ---
 
