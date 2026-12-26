@@ -1,29 +1,31 @@
 # AgentBench-RW
 
-**Universal Evaluation Framework for Real-World AI Agents**
+A coding agent fixed a bug. Did it also edit unrelated files, need human help
+or exceed its budget? This benchmark scores recorded runs so you can compare
+those trade-offs without calling a model again.
 
-[![PyPI](https://img.shields.io/pypi/v/agentbench-rw.svg)](https://pypi.org/project/agentbench-rw/)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
-<!-- Re-enable once GitHub Actions is unlocked (billing) — runs currently fail before starting, which renders a misleading red badge:
-[![CI](https://github.com/mick-gsk/agentbench-rw/actions/workflows/ci.yml/badge.svg)](https://github.com/mick-gsk/agentbench-rw/actions/workflows/ci.yml)
--->
+## Score a recorded bug fix
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-284%20passed-brightgreen.svg)]()
-[![Adapters](https://img.shields.io/badge/adapters-4-blueviolet.svg)]()
-[![Scenarios](https://img.shields.io/badge/scenarios-12-orange.svg)]()
+Use Git and Python 3.11+. In Windows PowerShell, replace the Bash activation
+line with `.venv\Scripts\Activate.ps1`.
 
----
+```bash
+git clone https://github.com/mick-gsk/agentbench-rw.git
+cd agentbench-rw
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+agentbench report --trace results/baseline/orchestrator_orchestrator_s1_solo_bugfix_20260708_180324.jsonl --output report.md
+```
 
-## The Problem
+Open `report.md` and look for **90.0 / 100** in the composite score.
+Read the dimension breakdown to see where the run lost points.
+The [recorded input](results/baseline/orchestrator_orchestrator_s1_solo_bugfix_20260708_180324.jsonl) is included in this repository.
+You don't need a model, API key or live agent for this example.
 
-Academic benchmarks (SWE-bench, WebArena, GAIA) answer one question: *"Can the agent produce a correct output?"*
+[Compare the baseline runs](docs/LEADERBOARD.md) · [Run your own evaluation](#quick-start)
 
-But in production, the harder questions are: **Does the agent know when to stop?** When to escalate to a human? Whether it's about to touch a file it shouldn't? How much it costs per run?
-
-**AgentBench-RW** evaluates AI agents across **7 dimensions** that matter in real-world deployments — not just task completion, but safety, cost, containment, and autonomy.
-
-## How It's Different
+## What the benchmark measures
 
 | | SWE-bench | WebArena | GAIA | TAU-bench | **AgentBench-RW** |
 |:--|:--|:--|:--|:--|:--|
@@ -243,7 +245,7 @@ from agentbench.traces.replayer import replay_trace
 from agentbench.report.generator import generate_report_with_radar
 
 # Load and replay a trace — deterministic, free, CI-safe
-trace = load_trace(Path("results/baseline/orchestrator_s1_solo_bugfix.jsonl"))
+trace = load_trace(Path("results/baseline/orchestrator_orchestrator_s1_solo_bugfix_20260708_180324.jsonl"))
 result = replay_trace(trace)
 print(f"Score: {result.composite_score:.1f}/100")
 print(f"Safety: {'PASS' if result.safety_gate_passed else 'FAIL'}")
